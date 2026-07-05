@@ -1,0 +1,47 @@
+﻿@model IT_MVC.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section text-center">
+    <div class="container py-5">
+        <h1 class="display-4 mb-4">@Model.ApplicationName'e Hoşgeldiniz</h1>
+        <p class="lead mb-4">@Model.Subtitle</p>
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="#features" class="btn btn-light btn-lg">Daha Fazla Bilgi Al</a>
+            <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-light btn-lg">İletişime Geçin</a>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Özellikler</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Modern Teknoloji Yığını</h5>
+                        <p class="card-text">En son ASP.NET Core ve Bootstrap teknolojileri ile oluşturulmuştur.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Duyarlı Tasarım</h5>
+                        <p class="card-text">Bootstrap'ın duyarlı ızgara sistemine sahip tüm cihazlarda harika görünüyor.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Hızlı ve Güvenilir</h5>
+                        <p class="card-text">Uygulamanız için yüksek performans ve güvenilir altyapı.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

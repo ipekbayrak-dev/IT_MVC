@@ -1,0 +1,9 @@
+﻿bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.db
+*.DS_Store
