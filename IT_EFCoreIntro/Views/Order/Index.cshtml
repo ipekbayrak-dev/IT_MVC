@@ -1,0 +1,57 @@
+@model List<IT_EFCoreIntro.Models.Order>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h1><i class="bi bi-receipt"></i> Orders for <span class="text-primary">@ViewBag.CompanyName</span></h1>
+    <div class="d-flex gap-2">
+        <a asp-action="Create" asp-route-customerId="@ViewBag.CustomerId" class="btn btn-success btn-sm"><i class="bi bi-plus-lg"></i> New Order</a>
+        <a asp-controller="Customer" asp-action="Index" class="btn btn-secondary btn-sm">← Customers</a>
+    </div>
+</div>
+
+<table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Order ID</th>
+            <th>Order Date</th>
+            <th>Required Date</th>
+            <th>Shipped Date</th>
+            <th>Ship Via</th>
+            <th>Ship Name</th>
+            <th>Ship City</th>
+            <th>Ship Country</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td><strong>#@order.OrderId</strong></td>
+                <td>@order.OrderDate?.ToString("yyyy-MM-dd")</td>
+                <td>@order.RequiredDate?.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @if (order.ShippedDate.HasValue)
+                    {
+                        <span class="badge bg-success">@order.ShippedDate.Value.ToString("yyyy-MM-dd")</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    }
+                </td>
+                <td>@order.ShipViaNavigation?.CompanyName</td>
+                <td>@order.ShipName</td>
+                <td>@order.ShipCity</td>
+                <td>@order.ShipCountry</td>
+                <td class="text-nowrap">
+                    <a asp-action="Details" asp-route-orderId="@order.OrderId"
+                       class="btn btn-primary btn-sm"><i class="bi bi-list-ul"></i></a>
+                    <a asp-action="Edit" asp-route-id="@order.OrderId"
+                       class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                    <a asp-action="Delete" asp-route-id="@order.OrderId"
+                       class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,6 @@
+@IT_Messaging_HostAddress = http://localhost:5266
+
+GET {{IT_Messaging_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

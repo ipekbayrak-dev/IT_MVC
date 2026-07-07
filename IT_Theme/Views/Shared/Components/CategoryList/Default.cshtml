@@ -1,0 +1,18 @@
+﻿@model List<Category>
+
+<li class="submenu">
+    <a href="javascript:;">Categories</a>
+    <ul>
+        <li><a asp-controller="About" asp-action="Us">About Us</a></li>
+        <li><a asp-controller="Products" asp-action="Details">Single Product</a></li>
+        <li><a asp-controller="Contact" asp-action="Us">Contact Us</a></li>
+        @foreach (Category c in Model)
+        {
+            <li>
+                <a href="/Categories/Products/@c.CategoryId">
+                    @c.CategoryName
+                </a>
+            </li>
+        }
+    </ul>
+</li>
