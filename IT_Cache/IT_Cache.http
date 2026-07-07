@@ -1,6 +1,0 @@
-@IT_Cache_HostAddress = http://localhost:5139
-
-GET {{IT_Cache_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
